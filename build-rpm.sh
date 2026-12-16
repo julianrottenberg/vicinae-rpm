@@ -12,6 +12,10 @@ for attempt in 1 2 3; do
   echo "zypper ref failed (attempt $attempt); retrying in 30s..."
   sleep 30
 done
+# The container base image can carry an older rpm than rpm-build in the
+# repository (different Lua ABI). Upgrade the base system first so they match.
+zypper -n dup -y
+
 zypper -n in -y --no-recommends \
   cmake ninja gcc15-c++ git rpm-build curl nodejs npm ccache pkg-config \
   qt6-base-devel qt6-gui-private-devel qt6-declarative-devel \
